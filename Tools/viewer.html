@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="sl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Družinsko drevo · Zasebni arhiv</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0 auto;padding:18px 24px 50px;max-width:1190px;background:#faf8f1;color:#243f39;font:16px/1.55 system-ui;overflow-wrap:anywhere}
+h1,h2,h3{font:normal 44px/1.1 Georgia,serif;margin:.45em 0}h1{font-size:32px;margin:.15em 0}h2{font-size:31px}h3{font-size:22px}p{margin:.55em 0}a{color:#196258}
+nav,.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}nav{padding:4px 0;margin:4px 0}header{border-bottom:1px solid #c4d3c9;padding-bottom:6px;margin-bottom:10px}
+small,b{font:600 12px/1.6 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#825130}button,input{background:white;border:1px solid #c8d5cc;padding:9px 13px;border-radius:9px;font:inherit;color:inherit;max-width:100%;text-align:left;cursor:pointer}input{width:100%;cursor:text}
+button:hover,button:focus-visible{border-color:#125547;background:#e4efe7}button.on{color:white;background:#155349}article,aside{background:#fffefa;border:1px solid #dadfd6;border-radius:15px;padding:20px;margin:14px 0;min-width:0}aside{background:#edf2eb}
+body.wide{max-width:none;padding-top:10px}header{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px}header small{display:none}h1{font-size:25px}nav button{padding:5px 12px;font-size:14px}#info{font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px;font-size:14px}.bar input{width:210px;padding:6px 11px}.bar button{padding:6px 12px}
+.key{display:inline-flex;align-items:center;gap:6px}.key i{width:22px;height:14px;border:1.5px solid #155349;border-radius:3px;background:#fff}.key i.m{background:#dcebf8}.key i.f{background:#fae1e9}.key i.sib{border-color:#c3cec5}.key i.lead{border:1.5px dashed #a8672f}.key i.star{border-color:#d29a12;box-shadow:0 0 0 2px #e9b935}
+#chart{position:relative;overflow:hidden;border:1px solid #dadfd6;border-radius:12px;background:#fffefa;cursor:grab;touch-action:none}#chart.drag{cursor:grabbing;user-select:none}
+#sheet{position:absolute;left:0;top:0;transform-origin:0 0}#sheet>svg{position:absolute;left:0;top:0;fill:none;stroke:#6f9087;stroke-width:2}#sheet>svg .lead{stroke:#a8672f;stroke-dasharray:6 5}
+.card{position:absolute;width:172px;padding:7px 8px;border:1.5px solid #155349;border-radius:8px;background:#fff;cursor:pointer;line-height:1.2;overflow-wrap:break-word}
+.card.m{background:#eef5fc}.card.f{background:#fdf0f4}.card.sib{border-color:#c3cec5}.card.lead{border:1.5px dashed #a8672f}.card.me{border-width:4px}.card.star{box-shadow:0 0 0 4px #e9b935}.card:hover{outline:3px solid #9fc2b0;outline-offset:3px}.card.dim{opacity:.18}.card.hit{outline:5px solid #155349;outline-offset:4px}
+.card button{all:unset;cursor:pointer;font:600 19px/1.12 Georgia,serif;flex:1;min-width:0}.card button:focus-visible{outline:2px solid #125547;outline-offset:2px}.card div{display:flex;gap:7px;font-size:16px}.card div+div{margin-top:3px}.card div>span{flex:1;min-width:0}.card.sib{padding:5px 7px}.card.sib button{font-size:17px}
+.ic{flex:none;width:17px;height:17px;margin-top:1px;fill:none;stroke:#825130;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.card.star .ic.person{fill:#e9b935;stroke:#a87508}.key .ic{margin:0}
+.row a.ref{background:#fff;border:1px solid #c8d5cc;padding:5px 9px;border-radius:9px;font-size:14px;color:inherit;text-decoration:none;max-width:100%}.row a.ref:hover,.row a.ref:focus-visible{border-color:#125547;background:#e4efe7}#panel h3.part{margin-top:22px;border-top:1px solid #cbd9ce;padding-top:14px}
+#map{position:relative;overflow:hidden;border:1px solid #dadfd6;border-radius:12px;background:#e9ede6;cursor:grab;touch-action:none}#map canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#map canvas+button{z-index:0}.credit{position:absolute;right:0;bottom:0;background:#fffc;padding:1px 7px;font-size:12px}#map.drag{cursor:grabbing;user-select:none}
+#map button{position:absolute;left:0;top:0;padding:2px 8px;font:600 13px/1.35 system-ui;border-radius:7px;background:#fffefaee;white-space:nowrap;border:1.5px solid #155349}#map button:hover,#map button:focus-visible{background:#e4efe7}
+.wrap{flex-wrap:wrap}.bar label{display:inline-flex;align-items:center;gap:8px}.bar label[hidden]{display:none}.bar select{font:inherit;padding:8px 10px;border:1px solid #cfd6cb;border-radius:10px;background:#fffefa;color:inherit;max-width:100%}.bar input[type=range]{width:130px;padding:0;accent-color:#155349}.key i.dot{border-radius:50%;width:14px;border:0}.bar button.off{opacity:.4}.note{border-left:4px solid #e9b935;padding-left:12px}
+#panel{position:fixed;right:0;top:0;bottom:0;width:min(420px,100%);margin:0;border-radius:0;overflow:auto;z-index:5;box-shadow:-6px 0 24px #0003}#panel>button{float:right}
+.row{margin:10px 0}.row button{padding:5px 9px;font-size:14px}hr{border:none;border-top:1px solid #cbd9ce;margin:18px 0}#hits{max-height:240px;overflow:auto}#hits:empty{margin:0}
+@media(max-width:730px){body{padding:14px 12px 40px}h1{font-size:27px}article,aside{padding:14px}nav{gap:5px}nav button{padding:6px 9px;font-size:14px}}
+</style>
+<header><small>Družinska zgodovina &nbsp; / &nbsp; Zasebni arhiv</small><h1>Naše družinsko drevo</h1><nav aria-label="Pogledi"></nav><div id="info"></div></header><main></main>
+<script type="application/json" id="base">__BASEMAP__</script>
+<script type="application/json" id="old">__OLDMAPS__</script>
+<script type="application/json" id="data">__TABLES__</script>
+<script>
+const D=JSON.parse(document.querySelector('#data').textContent),main=document.querySelector('main'),nav=document.querySelector('nav')
+const all=D.People, ppl=all.filter(x=>x.status!=='lead'), events=D.Events.filter(x=>x.status!=='lead').sort((a,b)=>(a.sort_year?+a.sort_year:Infinity)-(b.sort_year?+b.sort_year:Infinity))
+const name=id=>all.find(x=>x.id===id).name, parent=r=>r.type.endsWith('parent')
+function el(box,tag,txt='',cls=''){let x=document.createElement(tag);x.className=cls;x.textContent=txt;box.append(x);return x}
+function btn(box,txt,fn,cls=''){let b=el(box,'button',txt,cls);b.onclick=fn;return b}
+function join(...v){return v.filter(Boolean).join(' · ')}
+function link(box,title,url){if(url){let a=el(box,'a',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer'}}
+function source(box,s){let a=el(box,'article');el(a,'small',join(s.id,s.kind));el(a,'h3',s.title);el(a,'p',join(s.citation,s.locator,s.accessed));el(a,'p',s.notes);let row=el(a,'div','','row');link(row,'Odpri datoteko',s.file_link);link(row,'Javni zapis ↗',s.url)}
+// A source opens its public page or local file. Family testimony has neither, so it opens in the Sources view.
+function sourceLink(box,s,txt,cls=''){let u=s.url||s.file_link,a=el(box,'a',txt,cls);a.title=s.title;a.href=u||'#';if(u){a.target='_blank';a.rel='noopener noreferrer'}else a.onclick=e=>{e.preventDefault();show('Sources',s.id)}}
+// Source numbers such as S001 inside a text open the source itself.
+function prose(box,txt,cls=''){let p=el(box,'p','',cls);for(let bit of String(txt||'').split(/\b(S\d+)\b/)){let s=D.Sources.find(v=>v.id===bit);if(s)sourceLink(p,s,bit);else p.append(bit)}}
+function refs(box,x){if(!x.source_ids.length)return;let row=el(box,'div','','row');for(let id of x.source_ids){let s=D.Sources.find(v=>v.id===id);sourceLink(row,s,id+' · '+s.title+(s.url||s.file_link?' ↗':''),'ref')}}
+function eventCard(box,e){let a=el(box,'article');el(a,'small',join(e.date_text||e.sort_year,e.place,say[e.status]));el(a,'h3',e.event);el(a,'p',e.person_ids.map(name).join(', '));prose(a,e.notes);refs(a,e)}
+const say={supported:'potrjeno',family:'družinsko pričevanje',lead:'ni dokazano'}
+// The symbols on the cards: name, name before marriage, years of birth and death, and home.
+const ICON={person:['ime','<circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21.5c0-5 3.8-7.5 8.5-7.5s8.5 2.5 8.5 7.5z"/>'],ring:['dekliški priimek','<circle cx="12" cy="15.5" r="6.5"/><path d="M8.5 2h7l2 3-5.5 4-5.5-4z"/>'],dates:['rojstvo – smrt','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10.5h18M8 2.5v4M16 2.5v4"/>'],pin:['kraj','<path d="M12 22s7.5-7 7.5-12.5a7.5 7.5 0 0 0-15 0C4.5 15 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.6"/>']}
+function icon(box,k){let s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','ic '+k);s.setAttribute('aria-hidden','true');s.innerHTML='<title>'+ICON[k][0]+'</title>'+ICON[k][1];box.append(s)}
+const maiden=p=>/(?:^|[;,] )((?:morda )?rojena [^;,]+)/.exec(p.aliases)?.[1].replace(/ s kmetije .*/,'')
+// Anything beyond births, weddings and deaths counts as a story and is shown first.
+const story=e=>!/^(Rojstvo|Krst|Smrt|Pogreb|(Druga |Tretja )?poroka)( |$)/i.test(e.event)
+// What the other person is to the one shown.
+function kin(type,child,sex){let f=sex==='f';return parent({type})?(child?(f?'hči':'sin'):(f?'mati':'oče')):/sibling/.test(type)?(f?'sestra':'brat'):f?'žena':'mož'}
+const links=D.Relationships, root=ppl[0]?.id, person1=id=>all.find(p=>p.id===id)
+const parents=id=>links.filter(r=>parent(r)&&r.to_id===id), spouses=id=>links.filter(r=>/spouse|partner/.test(r.type)&&r.person_ids.includes(id)).map(r=>r.person_ids.find(x=>x!==id))
+const bare=p=>p.name.replace(/ \((starejš[ia]|mlajš[ia]|sin|hči|mati|dvojčica [^)]*)\)$/,'').replace(/ (mlajš[ia]|starejš[ia])$| iz? \S+$| z \S+$/,'')
+// Years come from the events. In a birth entry the child is the person whose parent is also listed.
+function years(p){let mine=D.Events.filter(e=>e.person_ids.includes(p.id)),y=e=>e?.sort_year?e.sort_year+(e.status==='lead'&&p.status!=='lead'?'?':''):''
+let born=mine.find(e=>/^(Rojstvo|Krst)/.test(e.event)&&(e.person_ids.length===1||parents(p.id).some(r=>e.person_ids.includes(r.from_id)))),died=y(mine.find(e=>/^Smrt/.test(e.event))),about=/rojena? okoli (\d{4})/i.exec(p.notes)?.[1]
+let b=y(born)||(about?'ok. '+about:'');return b&&died?b+' – '+died:b?(p.privacy==='deceased'?b+' – ?':'* '+b):died?'? – '+died:''}
+const CW=172,GAP=12,SG=5,VG=26
+// Each person's block holds their own row (with brothers and sisters) and everything above it, packed so that no row overlaps.
+// Brothers and sisters are stacked in columns no taller than the row (cap), using measured card heights.
+function block(id,level,onRight,partner,cap,tall){
+let ps=parents(id),sibs=[...new Set(ps.flatMap(r=>links.filter(q=>parent(q)&&q.from_id===r.from_id&&q.to_id!==id).map(q=>q.to_id)))],extra=spouses(id).filter(s=>s!==partner)
+// Half-siblings have a recorded parent who is not a parent of this person. They get their own columns and their own line.
+let mine=ps.map(r=>r.from_id),other=s=>parents(s).map(r=>r.from_id).find(p=>!mine.includes(p)),half=ps.length>1?sibs.filter(other):[];sibs=[...sibs.filter(s=>!half.includes(s)),...half]
+let cols=[],used=Infinity;for(let s of sibs){let h=tall?tall[s]:Infinity;if(s===half[0]||used+SG+h>(cap?.[level]??0)){cols.push([]);used=0}else used+=SG;cols.at(-1).push([s,used]);used+=h}
+let row=[...extra.map(s=>[[s,0]]),...cols];row=onRight?[[[id,0]],...row]:[...row.reverse(),[[id,0]]]
+let nodes=row.flatMap((c,i)=>c.map(([p,dy])=>({id:p,level,dy,x:i*(CW+GAP),sib:p!==id,kin:sibs.includes(p)}))),lines=extra.map(s=>({pair:[id,s]}))
+if(!ps.length)return{nodes,lines}
+let a=block(ps[0].from_id,level+1,false,ps[1]?.from_id,cap,tall),b=ps[1]&&block(ps[1].from_id,level+1,true,ps[0].from_id,cap,tall)
+let at=(o,p)=>o.nodes.find(n=>n.id===p).x,mid=at(a,ps[0].from_id)+CW/2
+if(b){let d=-Infinity;for(let n of a.nodes)for(let m of b.nodes)if(n.level===m.level)d=Math.max(d,n.x+CW-m.x+GAP*2);b.nodes.forEach(n=>n.x+=d);mid=(mid+at(b,ps[1].from_id)+CW/2)/2}
+let kids=nodes.filter(n=>!extra.includes(n.id)),xs=kids.map(n=>n.x),shift=mid-(Math.min(...xs)+Math.max(...xs)+CW)/2;nodes.forEach(n=>n.x+=shift)
+return{nodes:[...nodes,...a.nodes,...(b?.nodes||[])],lines:[...lines,...a.lines,...(b?.lines||[]),{up:mine,kids:kids.map(n=>n.id).filter(k=>!half.includes(k)),lead:ps.some(r=>r.status==='lead')},...(half.length?[{up:[mine.find(p=>parents(half[0]).some(r=>r.from_id===p)),other(half[0])],kids:half,half:true}]:[])]}}
+// The root person and their brothers and sisters sit in the middle. The mother's family grows upwards, the father's downwards.
+function tree(){
+if(!root){let a=el(main,'article');el(a,'h2','Ni še oseb');el(a,'p','Dodaj osebe v tabele in znova zgradi stran.');return}
+let bar=el(main,'div','','bar'),q=el(bar,'input');q.type='search';q.placeholder='Poišči ime ali poklic';q.setAttribute('aria-label',q.placeholder)
+let zoom=el(bar,'span','','key');btn(zoom,'Celo drevo',()=>{fit=true;size()});let minus=btn(zoom,'−',()=>by(1/1.3)),plus=btn(zoom,'+',()=>by(1.3));minus.setAttribute('aria-label','Pomanjšaj');plus.setAttribute('aria-label','Povečaj')
+for(let [c,s] of [['m','moški'],['f','ženske'],['sib','bratje, sestre, poznejši zakonci'],['lead','možno, ni dokazano'],['star','z zanimivo zgodbo']]){let k=el(bar,'span','','key');el(k,'i','',c);k.append(s)}
+for(let k in ICON){let b=el(bar,'span','','key');icon(b,k);b.append(ICON[k][0])}
+let chart=el(main,'div');chart.id='chart';chart.tabIndex=0;chart.setAttribute('aria-label','Družinsko drevo. Vleci za premik, zavrti kolesce za povečavo.');let sheet=el(chart,'div');sheet.id='sheet'
+let folks=parents(root).map(r=>r.from_id).sort((a,b)=>(person1(a).sex==='f'?0:1)-(person1(b).sex==='f'?0:1))
+let kids=[root,...new Set(links.filter(r=>parent(r)&&folks.includes(r.from_id)&&r.to_id!==root).map(r=>r.to_id))]
+let make=(i,cap,tall)=>block(folks[i],1,true,folks[1-i],cap,tall),oneParent=new Set(),pos={},cards={},tall={}
+let halves=folks.slice(0,2).map((id,i)=>({id,i,dir:i?-1:1,own:[0],first:make(i)}))
+let mid=kids.map((id,i)=>({id,level:0,dy:0,x:i*(CW+GAP),sib:i>0}))
+for(let n of [...mid,...halves.flatMap(h=>h.first.nodes)]){let p=person1(n.id),c=el(sheet,'div','','card '+p.sex+(p.status==='lead'?' lead':'')+(n.id===root?' me':n.sib&&n.level?' sib':'')+(p.highlight?' star':''));cards[n.id]=c
+let row=(k,txt)=>{if(!txt)return;let r=el(c,'div');icon(r,k);return el(r,k==='person'?'button':'span',txt)}
+row('person',bare(p));row('ring',maiden(p));row('dates',years(p));row('pin',p.home)
+let up=parents(n.id);if(n.kin&&up.length===1&&halves.some(h=>h.first.lines.some(l=>l.up?.length===2&&l.kids.includes(n.id))))oneParent.add(bare(person1(up[0].from_id)))
+c.onclick=()=>{if(!moved)panel(n.id)}}
+for(let id in cards)tall[id]=cards[id].offsetHeight
+let row0=Math.max(104,...kids.map(k=>tall[k])),room=()=>Math.max(innerHeight-chart.getBoundingClientRect().top-scrollY-16,300)
+for(let h of halves)for(let n of h.first.nodes)if(!n.kin)h.own[n.level]=Math.max(h.own[n.level]||0,tall[n.id])
+// Try several heights for the stacks of brothers and sisters, and keep the ones that show the tree largest in this window.
+let tries=halves.map(h=>[0,90,130,170,210,250,300].map(most=>{let t=make(h.i,h.own.map(r=>Math.max(r,most)),tall),rows=[...h.own]
+for(let n of t.nodes)if(n.kin)rows[n.level]=Math.max(rows[n.level],n.dy+tall[n.id])
+let c=t.nodes.find(n=>n.id===h.id).x+CW/2;return{t,rows,left:c-Math.min(...t.nodes.map(n=>n.x)),right:Math.max(...t.nodes.map(n=>n.x))+CW-c,H:rows.reduce((a,b,l)=>l?a+b+VG:a,0)}}))
+let best,half0=(kids.length*(CW+GAP)-GAP)/2,none=[{t:{nodes:[],lines:[]},rows:[],left:0,right:0,H:0}]
+for(let a of tries[0]||none)for(let b of tries[1]||none){let L=Math.max(a.left,b.left,half0),W=L+Math.max(a.right,b.right,half0)+32,H=a.H+b.H+row0+32,s=Math.min((chart.clientWidth-2)/W,(room()-4)/H);if(!best||s>best.s)best={s,W,H,cx:L+16,pick:[a,b]}}
+let {W,H,cx}=best,y0=16+best.pick[0].H,place=(n,y,ht)=>{pos[n.id]={...n,y,ht};let c=cards[n.id];c.style.left=n.x+'px';c.style.top=y+'px';if(!n.kin)c.style.height=ht+'px'}
+for(let n of mid){n.x+=cx-half0;place(n,y0,row0)}
+halves.forEach((h,i)=>{let p=best.pick[i],top=[],y=i?y0+row0+VG:y0;h.t=p.t;p.rows.forEach((r,l)=>{if(!l)return;if(i){top[l]=y;y+=r+VG}else{y-=r+VG;top[l]=y}})
+let dx=cx-CW/2-p.t.nodes.find(n=>n.id===h.id).x
+for(let n of p.t.nodes){n.x+=dx;let ht=n.kin?tall[n.id]:h.own[n.level];place(n,i?top[n.level]+p.rows[n.level]-n.dy-ht:top[n.level]+n.dy,ht)}
+h.line=l=>i?(l?top[l]+p.rows[l]:y0+row0)+13:(l?top[l]:y0)-13})
+let svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('aria-hidden','true');sheet.prepend(svg)
+function path(d,lead){let p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);if(lead)p.setAttribute('class','lead');svg.append(p)}
+let centre=id=>pos[id].x+CW/2
+for(let h of halves)for(let l of [...h.t.lines,{up:[h.id],kids}]){if(l.pair){let [a,b]=l.pair.map(i=>pos[i]).sort((a,b)=>a.x-b.x);path(`M${a.x+CW} ${a.y+22}H${b.x}`);continue}
+l.up=l.up.filter(i=>pos[i]);let weak=k=>l.kids.length&&links.some(r=>parent(r)&&r.to_id===k&&l.up.includes(r.from_id)&&r.status==='lead');l.lead=l.kids.every(weak);let up=l.up.map(i=>pos[i]).sort((a,b)=>a.x-b.x),bus=h.line(up[0].level-1)+(l.half?-h.dir*7:0),m=l.up.reduce((s,i)=>s+centre(i),0)/l.up.length,from=h.dir>0?up[0].y+up[0].ht:up[0].y
+if(up[1]){from=up[0].y+22;path(`M${up[0].x+CW} ${from}H${up[1].x}`,l.lead)}
+let xs=[m,...l.kids.map(centre)];path(`M${m} ${from}V${bus}`,l.lead);path(`M${Math.min(...xs)} ${bus}H${Math.max(...xs)}`,l.lead);for(let k of l.kids)path(`M${centre(k)} ${bus}V${h.dir>0?pos[k].y:pos[k].y+pos[k].ht}`,weak(k))}
+let scale=1,px=0,py=0,fit=true,moved=false
+function draw(){let w=chart.clientWidth,h=chart.clientHeight,keep=80;px=Math.min(w-keep,Math.max(keep-W*scale,px));py=Math.min(h-keep,Math.max(keep-H*scale,py));sheet.style.transform=`translate(${px}px,${py}px) scale(${scale})`}
+function size(){chart.style.height=room()+'px';if(fit){let w=chart.clientWidth,h=chart.clientHeight;scale=Math.min(w/W,h/H,1.4);px=(w-W*scale)/2;py=(h-H*scale)/2}draw()}
+function by(f,x=chart.clientWidth/2,y=chart.clientHeight/2){let s=Math.min(3,Math.max(.08,scale*f));px=x-(x-px)*s/scale;py=y-(y-py)*s/scale;scale=s;fit=false;draw()}
+gestures(chart,{start(){moved=false},end(){moved=false},drag(dx,dy){moved=true;fit=false;px+=dx;py+=dy;draw()},zoom:by})
+chart.onkeydown=e=>{if(e.target!==chart)return;let d={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(d){e.preventDefault();fit=false;px+=d[0];py+=d[1];draw()}if(e.key==='+'||e.key==='=')by(1.3);if(e.key==='-')by(1/1.3)}
+// Tabbing to a card outside the window brings it into view.
+chart.addEventListener('focusin',e=>{chart.scrollLeft=chart.scrollTop=0;let id=Object.keys(cards).find(i=>cards[i].contains(e.target)),n=pos[id];if(!n||!e.target.matches(':focus-visible'))return;let x=px+n.x*scale,y=py+n.y*scale;if(x<0||y<0||x+CW*scale>chart.clientWidth||y+n.ht*scale>chart.clientHeight){fit=false;px+=chart.clientWidth/2-x-CW*scale/2;py+=chart.clientHeight/2-y-n.ht*scale/2;draw()}})
+q.oninput=()=>{let s=q.value.trim().toLowerCase();for(let id in cards){let p=person1(id),hit=s&&join(p.name,p.aliases,p.id,p.occupation,p.home).toLowerCase().includes(s);cards[id].classList.toggle('hit',!!hit);cards[id].classList.toggle('dim',!!s&&!hit)}}
+let loose=all.filter(p=>!pos[p.id]);if(loose.length){let p=el(main,'p','Še brez povezave z drevesom: '+loose.map(x=>x.name).join(', ')+'. ');btn(p,'Glej sledi',()=>show('Leads'))}
+if(oneParent.size)el(main,'p','Pri nekaterih prikazanih bratih in sestrah zapisi navajajo samo enega od staršev: '+[...oneParent].join(', ')+'.')
+size();window.onresize=size}
+// Shared mouse, wheel and touch handling for the tree and the map.
+function gestures(box,on){let at=new Map(),begin,far=false
+let local=(x,y)=>{let r=box.getBoundingClientRect();return[x-r.left,y-r.top]}
+box.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button>(on.right?2:0))return;at.set(e.pointerId,[e.clientX,e.clientY]);if(at.size===1){begin=[e.clientX,e.clientY];far=false;on.start?.()}})
+box.addEventListener('pointermove',e=>{let was=at.get(e.pointerId);if(!was)return;if(e.pointerType==='mouse'&&!e.buttons){done(e);return}
+let now=[e.clientX,e.clientY];if(!far&&at.size===1&&Math.hypot(now[0]-begin[0],now[1]-begin[1])<5)return
+if(!far){far=true;box.classList.add('drag');at.forEach((_,id)=>{try{box.setPointerCapture(id)}catch{}})}
+if(at.size===2){let other=[...at].find(([id])=>id!==e.pointerId)[1],d0=Math.hypot(was[0]-other[0],was[1]-other[1]),d1=Math.hypot(now[0]-other[0],now[1]-other[1]);if(d0>0)on.zoom(d1/d0,...local((now[0]+other[0])/2,(now[1]+other[1])/2));on.drag((now[0]-was[0])/2,(now[1]-was[1])/2,e,true)}
+else on.drag(now[0]-was[0],now[1]-was[1],e,false);at.set(e.pointerId,now)})
+function done(e){at.delete(e.pointerId);if(!at.size){box.classList.remove('drag');setTimeout(()=>on.end?.())}}
+box.addEventListener('pointerup',done);box.addEventListener('pointercancel',done);box.ondragstart=e=>e.preventDefault();if(on.right)box.oncontextmenu=e=>e.preventDefault()
+box.addEventListener('wheel',e=>{e.preventDefault();on.zoom(Math.exp(-Math.max(-150,Math.min(150,e.deltaY*(e.deltaMode?30:1)))*.0016),...local(e.clientX,e.clientY))},{passive:false})}
+// Everyone in one grandparent's family: ancestors, their brothers and sisters, and later spouses.
+function family(id){let set=new Set([id]);for(let p of set)for(let r of parents(p))set.add(r.from_id);for(let p of [...set]){for(let r of parents(p))for(let q of links)if(parent(q)&&q.from_id===r.from_id)set.add(q.to_id);for(let s of spouses(p))if(!links.some(r=>parent(r)&&r.from_id===s))set.add(s)}return set}
+// A flat map of the family places. The background is built into the page, so nothing is sent to the internet.
+let basemap
+function base(){if(basemap)return basemap;basemap=JSON.parse(document.getElementById('base').textContent);for(let [k,list] of Object.entries(basemap))if(k!=='places'&&k!=='cells')basemap[k]=list.map(a=>{let s={p:a,x0:a[0],x1:a[0],y0:a[1],y1:a[1]};for(let i=2;i<a.length;i+=2){a[i]+=a[i-2];a[i+1]+=a[i-1];s.x0=Math.min(s.x0,a[i]);s.x1=Math.max(s.x1,a[i]);s.y0=Math.min(s.y0,a[i+1]);s.y1=Math.max(s.y1,a[i+1])}return s});return basemap}
+function map(){const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),X=lon=>(+lon+180)/360,Y=lat=>.5-Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))/(2*Math.PI)
+let colours=['#1f5fbf','#d1495b','#7a3fa0','#d97a00'],gp=parents(root).map(r=>r.from_id).sort((a,b)=>(person1(a).sex==='m'?0:1)-(person1(b).sex==='m'?0:1)).flatMap(p=>parents(p).map(r=>r.from_id))
+let lines=gp.map((id,i)=>{let p=person1(id);return{id,on:true,colour:colours[i%4],set:family(id),name:(maiden(p)?.replace(/^(morda )?rojena /,'')||bare(p).split(' ').at(-1))+' ('+bare(p).split(' ')[0]+')'}})
+let spots=D.Places.map(l=>({...l,x:X(l.lon),y:Y(l.lat),people:all.filter(p=>p.place_ids.includes(l.id))})).filter(s=>s.people.length),spot=id=>spots.find(s=>s.id===id)
+let bar=el(main,'div','','bar'),zoom=el(bar,'span','','key');for(let [t,s,f] of [['−','Pomanjšaj',-1],['+','Povečaj',1]]){let b=btn(zoom,t,()=>{turn++;by(2**f)});b.setAttribute('aria-label',s)}
+let go=el(bar,'span','','key wrap');btn(go,'Vsi kraji',()=>fly(home()))
+let pick=el(go,'select');pick.setAttribute('aria-label','Pojdi na kraj');pick.append(new Option('Pojdi na kraj …',''));[...spots].sort((a,b)=>a.name.localeCompare(b.name)).forEach(s=>pick.append(new Option(s.name,s.id)));pick.onchange=()=>{let s=spot(pick.value);if(s)fly([+s.lon-.02,+s.lat-.012,+s.lon+.02,+s.lat+.012],15);pick.value=''}
+let keys=el(bar,'span','','key wrap');for(let l of lines){let b=btn(keys,'',()=>{l.on=!l.on;b.classList.toggle('off',!l.on);b.setAttribute('aria-pressed',l.on);draw()});b.setAttribute('aria-pressed',true);let i=el(b,'span','','key');el(i,'i','','dot').style.background=l.colour;i.append(l.name)}
+// Optional old maps from Tools/old-maps.json, given by their west, north, east and south edges. Each picture is loaded only when it comes into view.
+let old={on:false,alpha:1,list:JSON.parse(document.getElementById('old').textContent).map(m=>({file:m.file,credit:m.credit,b:[X(m.west),Y(m.north),X(m.east),Y(m.south)]}))},past=el(bar,'span','','key wrap');past.hidden=!old.list.length
+async function pull(s){s.img=new Image();s.img.src=s.file;try{await s.img.decode();s.ready=true;if(box.isConnected)draw()}catch{oldNote.textContent=`Slike »${s.file}« ni. Biti mora v isti mapi kot drevo.`}}
+function sketch(on){old.on=on;oldNote.textContent='';oldBtn.setAttribute('aria-pressed',on);oldBtn.classList.toggle('on',on);fade.hidden=oldCredit.hidden=!on;draw()}
+let oldBtn=btn(past,'Stare karte',()=>sketch(!old.on));oldBtn.setAttribute('aria-pressed',false)
+let fade=el(past,'label','Vidnost');fade.hidden=true;let slide=el(fade,'input');Object.assign(slide,{type:'range',min:10,max:100,value:100});slide.oninput=()=>{old.alpha=slide.value/100;draw()}
+let oldNote=el(past,'span');oldNote.setAttribute('role','status')
+let box=el(main,'div');box.id='map';box.tabIndex=0;box.setAttribute('aria-label','Zemljevid družinskih krajev. Vleci za premik, s kolescem povečaj.');let c1=el(box,'canvas'),ink=c1.getContext('2d'),c2=el(box,'canvas'),pen=c2.getContext('2d')
+let credit=el(box,'div','','credit');credit.append('© ');link(credit,'OpenStreetMap','https://www.openstreetmap.org/copyright');credit.append(' · Natural Earth');let oldCredit=el(credit,'span',' · stare karte: '+[...new Set(old.list.map(m=>m.credit).filter(Boolean))].join(', '));oldCredit.hidden=true
+el(main,'p','Vleci za premik, s kolescem povečaj. Barvni gumbi vklopijo ali izklopijo posamezno družino. Črta vodi iz enega doma v naslednjega ali od doma staršev do doma otroka. Črtkana črta ni dokazana. Klikni kraj in pokažejo se ljudje, ki so tam živeli.')
+el(main,'p','Zemljevid je vgrajen v stran in deluje brez interneta. Bivališča so sklepana iz zapisov, zato je lega lahko približna.')
+let who=s=>s.people.filter(p=>lines.some(l=>l.on&&l.set.has(p.id))||!lines.some(l=>l.set.has(p.id)))
+let trips=[];for(let l of lines){let seen=new Map(),add=(a,b,lead)=>{if(!a||!b||a===b||!spot(a)||!spot(b))return;let k=a+b;seen.set(k,{a:spot(a),b:spot(b),l,lead:lead&&(seen.get(k)?.lead??true)})}
+for(let id of l.set){let p=person1(id),v=p.place_ids;for(let i=1;i<v.length;i++)add(v[i-1],v[i],p.status!=='supported');for(let r of parents(id))if(l.set.has(r.from_id))add(person1(r.from_id).place_ids.at(-1),v[0],r.status!=='supported'||p.status!=='supported')}
+trips.push(...seen.values())}
+let far=false,turn=0,cam={x:.5,y:.35,z:5},tags=spots.map(s=>({s,b:btn(box,s.name,()=>{if(!far)placePanel(s)})})).sort((a,b)=>b.s.people.length-a.s.people.length)
+let B=base()
+function ground(w,h,o,size){ink.setTransform(o,0,0,o,0,0);ink.fillStyle='#f4f2ea';ink.fillRect(0,0,w,h);let k=size/4194304,z=cam.z,x0=cam.x*4194304-w/2/k,y0=cam.y*4194304-h/2/k,x1=x0+w/k,y1=y0+h/k
+let path=(list,f)=>{ink.beginPath();for(let s of list){if(s.x1<x0||s.x0>x1||s.y1<y0||s.y0>y1)continue;let a=s.p;ink.moveTo((a[0]-x0)*k,(a[1]-y0)*k);for(let i=2;i<a.length;i+=2)ink.lineTo((a[i]-x0)*k,(a[i+1]-y0)*k)}if(f){ink.fillStyle=f;ink.fill()}}
+let line=(list,...styles)=>{path(list);for(let [c,q,d] of styles){ink.strokeStyle=c;ink.lineWidth=q;ink.setLineDash(d||[]);ink.stroke()}ink.setLineDash([])}
+ink.lineJoin=ink.lineCap='round';let near=z>8.2&&B.river.length,g=clamp((z-8)/4,.25,1.8)
+if(z>7.6)path(B.wood,'#dfe8d3')
+line(near?B.river:B.wriver,['#a9cbe0',1+g]);if(near)path(B.water,'#b9d6e6')
+if(z>11)path(B.town,'#e9e1d3');if(z>12)line(B.r4,['#d9d4c8',1+g],['#fff',g]);if(z>11.2)line(B.r3,['#cfc8b8',1.3*g+1],['#fffdf6',1.3*g]);if(z>10.4)line(B.r2,['#cfc8b8',1.6*g+1],['#fffdf6',1.6*g]);if(near)line(B.rail,['#a7a39b',g,z>11?[6,4]:[]]);if(z>8.6)line(B.r1,['#cdbf9b',2.4*g+1],['#fdf3cf',2.4*g]);if(z>7.4)line(B.r0,['#d49a63',3*g+1],['#f8d3a4',3*g])
+line(z>9.2&&B.border.length?B.border:B.wborder,['#8d7f9b',1.8,[8,4,2,4]])
+ink.textAlign='center';ink.textBaseline='middle';ink.lineJoin='round';let used=[]
+for(let [t,x,y,c,rank] of B.places){if(spots.some(s=>s.name===t)||c===1&&z<8.6||c===2&&z<11.3||c===3&&z<12.6||c===0&&rank>9&&z<6.3)continue;let q=[(x-x0)*k,(y-y0)*k];if(q[0]<-40||q[1]<0||q[0]>w+40||q[1]>h)continue;let f=c?c>1?11.5:13:15;ink.font=(c>1?'':'600 ')+f+'px system-ui';let l=ink.measureText(t).width/2+4;if(used.some(u=>Math.abs(u[0]-q[0])<u[2]+l&&Math.abs(u[1]-q[1])<16))continue;used.push([...q,l]);ink.strokeStyle='#f4f2eadd';ink.lineWidth=3;ink.strokeText(t,...q);ink.fillStyle=c>1?'#6b6f68':'#454b45';ink.fillText(t,...q)}
+if(old.on){ink.globalAlpha=old.alpha;ink.imageSmoothingQuality='high';for(let s of old.list){let [a,b,c,d]=s.b,l=(a-cam.x)*size+w/2,u=(b-cam.y)*size+h/2,q=(c-a)*size,v=(d-b)*size;if(q<24||l>w||u>h||l+q<0||u+v<0)continue;if(s.ready)ink.drawImage(s.img,l,u,q,v);else if(!s.img)pull(s)}ink.globalAlpha=1}}
+function draw(){let w=box.clientWidth,h=box.clientHeight,o=Math.min(devicePixelRatio||1,2),size=256*2**cam.z,at=s=>[(s.x-cam.x)*size+w/2,(s.y-cam.y)*size+h/2]
+if(c2.width!==Math.round(w*o)||c2.height!==Math.round(h*o)){for(let c of [c1,c2]){c.width=Math.round(w*o);c.height=Math.round(h*o)}}
+ground(w,h,o,size)
+pen.setTransform(o,0,0,o,0,0);pen.clearRect(0,0,w,h);pen.lineCap='round'
+for(let t of trips){if(!t.l.on||old.on&&cam.z>15.5)continue;let a=at(t.a),b=at(t.b),dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),n=.14+.05*lines.indexOf(t.l),c=[(a[0]+b[0])/2+dy*n,(a[1]+b[1])/2-dx*n];if(len<14)continue
+let g=Math.atan2(b[1]-c[1],b[0]-c[0]),e=[b[0]-8*Math.cos(g),b[1]-8*Math.sin(g)]
+for(let [s,q] of [['#ffffffdd',5.5],[t.l.colour,2.8]]){pen.beginPath();pen.moveTo(...a);pen.quadraticCurveTo(...c,...e);pen.strokeStyle=s;pen.lineWidth=q;pen.setLineDash(t.lead&&q<5?[7,6]:[]);pen.stroke()}pen.setLineDash([])
+pen.beginPath();pen.moveTo(...e);for(let s of [.42,-.42])pen.lineTo(e[0]-12*Math.cos(g+s),e[1]-12*Math.sin(g+s));pen.fillStyle=t.l.colour;pen.fill()}
+let taken=[];for(let {s,b} of tags){let n=who(s),p=at(s);if(!n.length||p[0]<0||p[1]<0||p[0]>w||p[1]>h){b.style.visibility='hidden';continue}
+let ring=old.on&&cam.z>15.5,gap=ring?48:12;pen.beginPath();pen.arc(p[0],p[1],ring?42:5+Math.min(4,n.length/2),0,7);if(!ring){pen.fillStyle='#fffefa';pen.fill()}pen.lineWidth=3;pen.strokeStyle=lines.find(l=>l.on&&n.some(x=>l.set.has(x.id)))?.colour||'#155349';pen.stroke()
+b.size??=[b.offsetWidth,b.offsetHeight];let [bw,bh]=b.size,x=clamp(p[0]-bw/2,4,Math.max(4,w-bw-4)),free=[p[1]-bh-gap,p[1]+gap].find(y=>y>=0&&y+bh<=h&&!taken.some(t=>x<t[0]+t[2]+3&&t[0]<x+bw+3&&y<t[1]+t[3]+2&&t[1]<y+bh+2))
+if(free===undefined)b.style.visibility='hidden';else{taken.push([x,free,bw,bh]);b.style.visibility='';b.style.transform=`translate(${x}px,${free}px)`}}}
+function hold(){cam.z=clamp(cam.z,2,19);cam.x=clamp(cam.x,0,1);cam.y=clamp(cam.y,.05,.95)}
+function by(f,x=box.clientWidth/2,y=box.clientHeight/2){let w=box.clientWidth/2,h=box.clientHeight/2,s=256*2**cam.z,px=cam.x+(x-w)/s,py=cam.y+(y-h)/s;cam.z+=Math.log2(f);hold();s=256*2**cam.z;cam.x=px-(x-w)/s;cam.y=py-(y-h)/s;hold();draw()}
+let target=([a,b,c,d],top=14)=>({x:(X(a)+X(c))/2,y:(Y(b)+Y(d))/2,z:clamp(Math.log2(Math.min((box.clientWidth-40)/(X(c)-X(a)),(box.clientHeight-60)/(Y(b)-Y(d)))/256),2,top)})
+let home=()=>{if(!spots.length)return[13.3,45.4,16.7,46.9];let a=spots.map(s=>+s.lon),b=spots.map(s=>+s.lat);return[Math.min(...a)-.05,Math.min(...b)-.03,Math.max(...a)+.05,Math.max(...b)+.03]}
+function fly(area,top){let from={...cam},to=target(area,top),t0=performance.now(),me=++turn,still=matchMedia('(prefers-reduced-motion: reduce)').matches;let step=now=>{if(me!==turn||!box.isConnected)return;let s=still?1:clamp((now-t0)/600,0,1),q=s*s*(3-2*s);for(let k in to)cam[k]=from[k]+(to[k]-from[k])*q;draw();if(s<1)requestAnimationFrame(step)};step(t0)}
+gestures(box,{start(){far=false;turn++},end(){far=false},drag(dx,dy){far=true;let s=256*2**cam.z;cam.x-=dx/s;cam.y-=dy/s;hold();draw()},zoom(f,x,y){turn++;by(f**1.6,x,y)}})
+box.onkeydown=e=>{if(e.target!==box)return;let d={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key],s=256*2**cam.z;if(d){e.preventDefault();cam.x+=d[0]/s;cam.y+=d[1]/s;hold();draw()}else if(e.key==='+'||e.key==='=')by(1.6);else if(e.key==='-')by(1/1.6);else return;turn++}
+function placePanel(s){opener=document.activeElement;document.getElementById('panel')?.remove();let b=el(main,'aside');b.id='panel';b.setAttribute('aria-label',s.name);btn(b,'Zapri',closePanel).focus({preventScroll:true});el(b,'small','Kraj');el(b,'h2',s.name);el(b,'p',s.notes);link(b,'Odpri v OpenStreetMap ↗',`https://www.openstreetmap.org/?mlat=${+s.lat}&mlon=${+s.lon}#map=15/${+s.lat}/${+s.lon}`)
+for(let p of who(s)){let r=el(b,'div','','row');btn(r,p.name,()=>panel(p.id));el(r,'span',join(years(p),p.occupation,p.status==='lead'?'ni dokazano':''))}}
+function size(){box.style.height=Math.max(innerHeight-box.getBoundingClientRect().top-scrollY-16,340)+'px';draw()}
+size();Object.assign(cam,target(home()));draw();window.onresize=size}
+let opener
+function closePanel(){document.getElementById('panel')?.remove();opener?.focus();opener=null}
+onkeydown=e=>{if(e.key==='Escape')closePanel()}
+function panel(id){let was=document.activeElement;if(!document.getElementById('panel'))opener=was;document.getElementById('panel')?.remove()
+let x=person1(id),b=el(main,'aside');b.id='panel';b.setAttribute('aria-label',x.name);let c=btn(b,'Zapri',closePanel);c.focus({preventScroll:true})
+el(b,'small',join(x.id,say[x.status]));el(b,'h2',x.name);el(b,'p',x.aliases);el(b,'p',join(years(x),x.occupation,x.home));if(x.highlight)prose(b,'★ '+x.highlight,'note');prose(b,x.notes)
+let mine=D.Events.filter(e=>e.person_ids.includes(id)).sort((a,b)=>(+a.sort_year||9999)-(+b.sort_year||9999))
+for(let [title,list] of [['Zanimivi dogodki',mine.filter(story)],['Rojstvo, poroka, smrt',mine.filter(e=>!story(e))]])if(list.length){el(b,'h3',title,'part');list.forEach(e=>eventCard(b,e))}
+if(x.source_ids.length){el(b,'h3','Viri','part');refs(b,x)}
+let kinfolk=links.filter(r=>r.person_ids.includes(id));if(kinfolk.length)el(b,'h3','Družina','part')
+for(let r of kinfolk){let direct=r.from_id===id,kind=kin(r.type,parent(r)&&direct,person1(direct?r.to_id:r.from_id).sex)
+let other=direct?r.to_id:r.from_id;el(b,'small',join(kind,say[r.status]));btn(el(b,'div','','row'),name(other),()=>panel(other));el(b,'p',r.notes);refs(b,r)}}
+function show(tab,focus){
+nav.replaceChildren();main.replaceChildren();window.onresize=null;document.body.classList.toggle('wide',tab==='Tree'||tab==='Map')
+for(let [t,s] of [['Tree','Drevo'],['Map','Zemljevid'],['Timeline','Časovnica'],['Sources','Viri'],['Leads','Sledi']])btn(nav,s,()=>show(t),t===tab?'on':'')
+if(tab==='Tree')tree();if(tab==='Map')map()
+if(tab==='Timeline')events.forEach(e=>eventCard(main,e))
+if(tab==='Sources'){if(focus)btn(main,'← Vsi viri',()=>show('Sources'));D.Sources.filter(s=>!focus||s.id===focus).forEach(s=>source(main,s))}
+if(tab==='Leads'){for(let x of [...all,...D.Relationships,...D.Events].filter(x=>x.status==='lead')){if(x.event){eventCard(main,x);continue}let a=el(main,'article');el(a,'small','Ni dokazano · '+x.id);el(a,'h3',x.name||name(x.from_id)+' · '+(parent(x)?kin('parent',false,person1(x.from_id).sex):'zakonec')+' · '+name(x.to_id));el(a,'p',x.notes);refs(a,x)}}
+if(!main.children.length)el(main,'p','V tem pogledu še ni vnosov.');window.scrollTo(0,0)}
+document.getElementById('info').textContent='Oseb: '+ppl.length+' · možnih, nedokazanih: '+(all.length-ppl.length)+' · virov: '+D.Sources.length+'. Klikni osebo za njeno zgodbo in vire.'
+show('Tree')
+</script></html>

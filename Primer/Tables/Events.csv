@@ -1,0 +1,11 @@
+id,person_ids,event,date_text,sort_year,place,status,source_ids,notes
+E001,P005|P009|P010,Rojstvo,3. marec 1928,1928,Bled,supported,S002,
+E002,P005,Smrt,1999,1999,Bled,family,S001,
+E003,P007|P011|P012,Rojstvo,1925,1925,Bohinjska Bistrica,supported,S003,Leto je izračunano iz starosti ob poroki.
+E004,P007|P008,Poroka,12. junij 1954,1954,Škofja Loka,supported,S003,
+E005,P011,Rešil čebelji roj z zvonika,maj 1931,1931,Bohinjska Bistrica,supported,S004,Novica ga opiše kot znanega čebelarja.
+E006,P013,Odšel na morje,okoli 1975,1975,,family,S001,V družini se pripoveduje o razglednici iz Valparaísa.
+E007,P003,Rojstvo,1958,1958,Bled,family,S001,
+E008,P004,Rojstvo,1961,1961,Škofja Loka,family,S001,
+E009,P001,Rojstvo,1990,1990,Ljubljana,family,S001,
+E010,P002,Rojstvo,1993,1993,Ljubljana,family,S001,

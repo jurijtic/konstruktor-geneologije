@@ -1,0 +1,17 @@
+id,from_id,to_id,type,status,source_ids,notes
+R001,P003,P001,parent,family,S001,
+R002,P004,P001,parent,family,S001,
+R003,P003,P002,parent,family,S001,
+R004,P004,P002,parent,family,S001,
+R005,P003,P004,spouse,family,S001,
+R006,P005,P003,parent,family,S001,
+R007,P006,P003,parent,family,S001,
+R008,P007,P004,parent,family,S001,
+R009,P008,P004,parent,family,S001,
+R010,P009,P005,parent,supported,S002,Oba starša sta navedena v krstnem vpisu.
+R011,P010,P005,parent,supported,S002,
+R012,P011,P007,parent,supported,S003,Starša sta navedena ob poroki sina.
+R013,P012,P007,parent,supported,S003,
+R014,P005,P013,parent,family,S001,
+R015,P006,P013,parent,family,S001,
+R016,P014,P011,parent,lead,S004,Potrdil ali ovrgel bi jo krstni vpis Franca Vzorca.

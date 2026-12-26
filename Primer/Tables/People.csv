@@ -1,0 +1,15 @@
+id,name,aliases,privacy,status,source_ids,notes,sex,occupation,home,place_ids,highlight
+P001,Eva Primer,,living,family,S001,Izmišljena oseba. Drevo se začne pri njej.,f,,Ljubljana,L001,
+P002,Luka Primer,,living,family,S001,Evin brat.,m,,Ljubljana,L001,
+P003,Marko Primer,,living,family,S001,,m,učitelj,Ljubljana,L002|L001,
+P004,Irena Primer,rojena Vzorec,living,family,S001,,f,arhitektka,Ljubljana,L004|L001,
+P005,Anton Primer,,deceased,supported,S001|S002,,m,železničar,Bled,L002,
+P006,Marija Primer,rojena Zgled,deceased,family,S001,Rojena okoli 1932.,f,šivilja,Bled,L003|L002,
+P007,Jože Vzorec,,deceased,supported,S001|S003,,m,mizar,Škofja Loka,L003|L004,
+P008,Ana Vzorec,rojena Testen,deceased,family,S001,,f,kuharica,Škofja Loka,L004,
+P009,Janez Primer,,deceased,supported,S002,,m,kmet,Bled,L002,
+P010,Neža Primer,rojena Poskus,deceased,supported,S002,,f,kmetica,Bled,L002,
+P011,Franc Vzorec,,deceased,supported,S003|S004,,m,čebelar,Bohinjska Bistrica,L003,"Čebelar, ki je po časopisu iz leta 1931 rešil roj z zvonika (S004)."
+P012,Helena Vzorec,morda rojena Domneva,deceased,supported,S003,Dekliški priimek je v vpisu slabo berljiv.,f,,Bohinjska Bistrica,L003,
+P013,Tone Primer,,deceased,family,S001,Markov brat.,m,mornar,,L002,
+P014,Gregor Vzorec,,deceased,lead,S004,Morda Frančev oče. Ujemata se samo priimek in kraj.,m,tesar,Celovec (?),L005,
