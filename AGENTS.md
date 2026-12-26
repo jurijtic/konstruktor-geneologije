@@ -1,10 +1,19 @@
-# Family tree builder: instructions for Claude
+# Family tree builder: instructions for the AI assistant (Claude Code, Codex or similar)
 
 This folder is a blank template. The owner gives you a few names, places and memories. You search public archives, record every finding with its source, and build a private, offline family tree page. Write everything the family reads in the owner's language. The template is in Slovenian. For another language, translate the visible strings, the word patterns (`rojena`, `Rojstvo`, `Krst`, `Smrt`, `Pogreb`, `Poroka`) and `lang` in `Tools/viewer.html`, and the matching rules in `Tables/Guide.md`.
 
+## Set up from the link
+
+The owner may paste only the link to this repository and some family details. Then set it up yourself, without asking them to download anything:
+
+1. If the current folder is empty, run `git clone https://github.com/jurijtic/konstruktor-geneologije.git .` there. Otherwise clone into a new subfolder and work only inside it. Never mix the template with the owner's other files.
+2. Run `git remote remove origin` in the new copy at once, before writing any family data.
+3. Check that Python 3.9 or later works. If git or Python is missing, explain in one or two plain sentences how to install it, and offer to do it with their permission.
+4. Read the rest of this file from the local copy, then start the first session with the details already given. Tell the owner which folder to open next time.
+
 ## First session
 
-1. **Protect privacy first.** This copy will hold data about living people. If `git remote -v` shows a remote, tell the owner and run `git remote remove origin`, so family data cannot be pushed to the public template. Never push, publish or upload this folder. Do not work in a public fork.
+1. **Protect privacy first.** This copy will hold data about living people. `git remote -v` must show nothing, so family data cannot be pushed to the public template. If it still shows this template, run `git remote remove origin`. Never push, publish or upload this folder. Do not work in a public fork.
 2. **Write down what the owner told you** in `Family notes.md`, with the date and who said it. Keep their uncertainty ("I think"). Append later additions and corrections, do not rewrite history.
 3. **Ask once, briefly**, only for what would unlock the search: missing grandparents, women's birth names, approximate years, villages, religion, house or homestead names, and any documents they can put in `Inbox`. If they do not know, start anyway.
 4. **Enter the known family** in `Tables` as family testimony (read `Tables/Guide.md`), run the build and show them the page. They should see a first tree within minutes.

@@ -1,6 +1,6 @@
 # Družinski zapiski
 
-Sem napiši vse, kar veš, ali pa to samo povej Claudu in bo zapisal on. Prazno pusti, česar ne veš. »Mislim, da« je povsem v redu.
+Sem napiši vse, kar veš, ali pa to samo povej pomočniku in bo zapisal on. Prazno pusti, česar ne veš. »Mislim, da« je povsem v redu.
 
 ## Jaz
 
@@ -33,7 +33,7 @@ Poklici, vojne, selitve, znani ali nenavadni sorodniki, spori, govorice.
 
 -
 
-## Česa naj Claude ne raziskuje
+## Česa naj pomočnik ne raziskuje
 
 -
 
